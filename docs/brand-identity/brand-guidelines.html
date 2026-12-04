@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Maro City brand identity and visual guidelines">
+  <title>Maro City — Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --lime: #B7FF32; --black: #101010; --charcoal: #1B1B1B; --white: #FFFFFF; --paper: #F5F5ED; --muted: #73796E; --line: #DCE0D4; --display: "Space Grotesk", Arial, sans-serif; --body: "DM Sans", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html { background: #d9ddd5; }
+    body { max-width: 1000px; margin: 32px auto; color: var(--black); background: var(--paper); font-family: var(--body); font-size: 15px; line-height: 1.55; box-shadow: 0 18px 70px #0002; }
+    header, main, footer { padding: 48px 64px; }
+    header { position: relative; display: flex; min-height: 670px; flex-direction: column; justify-content: space-between; overflow: hidden; color: var(--white); background: var(--black); }
+    header::after { position: absolute; top: 100px; right: -200px; width: 540px; height: 540px; border: 1px solid #B7FF3240; border-radius: 50%; box-shadow: 0 0 0 55px #B7FF3210, 0 0 0 110px #B7FF3209; content: ""; }
+    .logo { position: relative; z-index: 1; width: 275px; height: auto; }
+    .cover-title { position: relative; z-index: 1; max-width: 700px; }
+    .kicker { color: #647d35; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    header .kicker { color: var(--lime); }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -.045em; }
+    h1 { margin: 20px 0; font-size: 82px; line-height: .9; }
+    h1 em { color: var(--lime); font-style: normal; }
+    header p { max-width: 500px; color: #C4C9BF; font-size: 17px; }
+    .cover-meta { position: relative; z-index: 1; display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid #ffffff30; color: #AEB5AA; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    main { padding-top: 30px; }
+    section { padding: 42px 0; border-bottom: 1px solid var(--line); }
+    section:last-child { border-bottom: 0; }
+    h2 { margin: 8px 0 16px; font-size: 39px; line-height: 1.05; }
+    h3 { margin: 22px 0 8px; font-size: 20px; }
+    p { max-width: 760px; }
+    .lede { max-width: 740px; color: #4F554B; font-size: 18px; }
+    .rule { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+    .rule article { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .rule strong { display: block; margin-bottom: 6px; font-family: var(--display); font-size: 16px; }
+    .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+    .swatch { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .swatch-color { height: 105px; }
+    .swatch-info { padding: 12px; }
+    .swatch-info strong, .swatch-info code { display: block; }
+    .swatch-info strong { font-size: 12px; }
+    .swatch-info code { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .logo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+    .logo-panel { display: grid; min-height: 145px; place-items: center; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .logo-panel.dark { border-color: var(--charcoal); background: var(--black); }
+    .logo-panel img { width: min(100%, 300px); height: auto; }
+    .type-sample { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+    .type-card { padding: 20px; border-radius: 10px; background: var(--white); }
+    .type-card .display { font: 700 38px/1 var(--display); letter-spacing: -.06em; }
+    .type-card .body-sample { font: 400 16px/1.6 var(--body); }
+    .scale { width: 100%; border-collapse: collapse; }
+    .scale td, .scale th { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .scale th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .activity-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-top: 18px; }
+    .activity { min-height: 130px; padding: 14px; border-radius: 10px; color: var(--white); background: var(--charcoal); }
+    .activity i { display: block; width: 30px; height: 5px; margin-bottom: 20px; border-radius: 5px; background: var(--lime); }
+    .activity:nth-child(2) i { background: #A58AD6; }
+    .activity:nth-child(3) i { background: #74DDF0; }
+    .activity:nth-child(4) i { background: #FFB86B; }
+    .activity:nth-child(5) i { background: #A7B39A; }
+    .activity strong { display: block; font-family: var(--display); font-size: 14px; }
+    .activity small { display: block; margin-top: 4px; color: #B6BDB2; font-size: 10px; }
+    .visual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin-top: 20px; }
+    .visual-row img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .visual-note { padding: 20px; border-radius: 10px; color: var(--white); background: var(--charcoal); }
+    .visual-note strong { color: var(--lime); font-family: var(--display); }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .checklist article { padding: 20px; border-radius: 10px; }
+    .checklist .yes { background: #E8F6CE; }
+    .checklist .no { background: #F3E9E5; }
+    li { margin: 7px 0; }
+    .note { padding: 16px 18px; border-left: 4px solid var(--lime); background: #fff; }
+    footer { display: flex; justify-content: space-between; color: #C0C7BB; background: var(--black); font-size: 11px; }
+    footer strong { color: var(--lime); letter-spacing: .08em; }
+    @media (max-width: 700px) {
+      body { margin: 0; }
+      header, main, footer { padding: 32px 22px; }
+      header { min-height: 620px; }
+      h1 { font-size: clamp(54px, 14vw, 78px); }
+      h2 { font-size: 32px; }
+      .palette { grid-template-columns: 1fr 1fr; }
+      .rule, .logo-row, .type-sample, .visual-row, .checklist { grid-template-columns: 1fr; }
+      .activity-grid { grid-template-columns: 1fr 1fr; }
+      .cover-meta { gap: 12px; flex-direction: column; }
+    }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      html, body { max-width: none; margin: 0; background: white; box-shadow: none; }
+      body { font-size: 11pt; }
+      header, main, footer { padding: 12mm; }
+      header { min-height: 255mm; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      section { break-inside: avoid; padding: 8mm 0; }
+      .rule article, .swatch, .logo-panel, .type-card, .activity, .visual-note, .checklist article, .note { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      h2 { font-size: 27pt; }
+      h3 { font-size: 15pt; }
+      .palette { gap: 7px; }
+      .swatch-color { height: 65px; }
+      .activity-grid { grid-template-columns: repeat(5, 1fr); }
+      .activity { min-height: 95px; }
+      footer { break-before: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="../../assets/logos/maro-city-reversed.svg" alt="Maro City">
+    <div class="cover-title">
+      <div class="kicker">Brand identity · Edition 01</div>
+      <h1>PLAY.<br>COMPETE.<br><em>REPEAT.</em></h1>
+      <p>A practical visual and verbal system for a modern sports, gaming and training destination.</p>
+    </div>
+    <div class="cover-meta"><span>Cairo, Egypt</span><span>Brand guidelines · 4 December 2026</span><span>One city. Every kind of game.</span></div>
+  </header>
+  <main>
+    <section>
+      <div class="kicker">01 · The idea</div>
+      <h2>One city. Every kind of game.</h2>
+      <p class="lede">Maro City brings sport, gaming and training together in one energetic club experience. The identity turns that variety into one recognizable system: a confident M mark, a precise wordmark, bold type, court geometry and a single luminous accent.</p>
+      <div class="rule">
+        <article><strong>Mission</strong>Make it easy for people to play, train and spend time together.</article>
+        <article><strong>Vision</strong>Become a recognizable go-to destination for sport and entertainment in Cairo.</article>
+        <article><strong>Personality</strong>Modern, premium, sporty, futuristic, minimal and bold.</article>
+        <article><strong>Promise</strong>Find your people, choose your game and make the time count.</article>
+      </div>
+    </section>
+    <section>
+      <div class="kicker">02 · Logo and color</div>
+      <h2>Recognizable in a single mark.</h2>
+      <p>The existing tilted lime M tile is the mnemonic. The MARO CITY wordmark provides a clear full signature. Keep the two lockups intact and choose the version for the background.</p>
+      <div class="logo-row">
+        <div class="logo-panel"><img src="../../assets/logos/maro-city-primary.svg" alt="Primary dark wordmark"></div>
+        <div class="logo-panel dark"><img src="../../assets/logos/maro-city-reversed.svg" alt="Reversed white wordmark"></div>
+      </div>
+      <p><strong>Clear space:</strong> at least one tile-height around the lockup. <strong>Minimum:</strong> 120 px full logo, 24 px mark. Do not recolor, stretch or add effects.</p>
+      <div class="palette">
+        <div class="swatch"><div class="swatch-color" style="background:#B7FF32"></div><div class="swatch-info"><strong>Neon Lime Green</strong><code>#B7FF32</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#101010"></div><div class="swatch-info"><strong>Deep Black</strong><code>#101010</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1B1B1B"></div><div class="swatch-info"><strong>Dark Charcoal</strong><code>#1B1B1B</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFFFFF"></div><div class="swatch-info"><strong>Pure White</strong><code>#FFFFFF</code></div></div>
+      </div>
+      <p class="note">Pair lime with dark text, not small white text. Use warm paper and muted neutrals for reading surfaces and dividers.</p>
+    </section>
+    <section>
+      <div class="kicker">03 · Type and graphic language</div>
+      <h2>Sporting confidence, without the noise.</h2>
+      <div class="type-sample">
+        <div class="type-card"><div class="display">PLAY.<br>COMPETE.</div><p><strong>Space Grotesk</strong><br>English headlines, display and numbers. Weights 600–700.</p></div>
+        <div class="type-card"><div class="body-sample">Your next session starts here.<br>اختار لعبتك واجمع فريقك.</div><p><strong>DM Sans / Cairo</strong><br>DM Sans for English UI; Cairo for Arabic and RTL. Weights 400–700.</p></div>
+      </div>
+      <table class="scale">
+        <thead><tr><th>Level</th><th>Scale</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Hero</td><td>72–112 px desktop</td><td>One short campaign statement</td></tr>
+          <tr><td>Section</td><td>43–61 px</td><td>Major page sections</td></tr>
+          <tr><td>Card</td><td>20–32 px</td><td>Activity and offer titles</td></tr>
+          <tr><td>Body / UI</td><td>9–16 px</td><td>Readable copy, labels and metadata</td></tr>
+        </tbody>
+      </table>
+      <div class="visual-row">
+        <img src="../../assets/brand/court-line-pattern.svg" alt="Low-contrast court-line graphic pattern">
+        <div class="visual-note"><strong>Graphic language</strong><p>Use thin court boundaries, arcs, score-grid divisions and forward motion as quiet texture. Keep negative space generous and lime selective.</p><p><strong>Icons:</strong> consistent rounded outline strokes, shared 24 × 24 view box, always paired with a label where meaning is not obvious.</p></div>
+      </div>
+    </section>
+    <section>
+      <div class="kicker">04 · Activity system</div>
+      <h2>Five experiences. One family.</h2>
+      <p>The same black, white and lime foundation holds the family together. Optional activity accents organize campaign content and never replace the logo or main CTA.</p>
+      <div class="activity-grid">
+        <div class="activity"><i></i><strong>Football</strong><small>Two pitches · linework and match energy</small></div>
+        <div class="activity"><i></i><strong>Padel</strong><small>Two courts · glass, racket and rally</small></div>
+        <div class="activity"><i></i><strong>PC gaming</strong><small>Gaming PCs · pixel grids and performance focus</small></div>
+        <div class="activity"><i></i><strong>PlayStation</strong><small>Console gaming · squad play and friendly competition</small></div>
+        <div class="activity"><i></i><strong>Gym</strong><small>Fully equipped training · focus and form</small></div>
+      </div>
+      <p>Optional accents: Padel violet <code>#A58AD6</code>, PC cyan <code>#74DDF0</code>, PlayStation orange <code>#FFB86B</code>, Gym sage <code>#A7B39A</code>. Use them as small labels or campaign details.</p>
+    </section>
+    <section>
+      <div class="kicker">05 · Image and campaign direction</div>
+      <h2>Real energy. Clear message.</h2>
+      <div class="visual-row">
+        <img src="../../assets/brand/social-post-template.svg" alt="Maro City social campaign template">
+        <div class="visual-note"><strong>Photography</strong><p>Prioritize candid people in motion, focus and team interaction. Use strong crops and natural contrast. Optimize images and confirm usage rights; current site photography is placeholder stock imagery.</p><strong>Social and advertising</strong><p>One activity, one message, one action. Design portrait posts at 1080 × 1350 and stories at 1080 × 1920. Keep copy inside safe margins and use only confirmed prices, dates and terms.</p></div>
+      </div>
+    </section>
+    <section>
+      <div class="kicker">06 · Digital and physical applications</div>
+      <h2>Make every touchpoint feel like Maro City.</h2>
+      <div class="rule">
+        <article><strong>Website</strong>Short navigation, consistent activity cards, clear price units, accessible form labels, responsive layouts and reduced-motion support.</article>
+        <article><strong>Stationery</strong>Dark business-card front with reversed logo; white contact back with verified details and a lime rule.</article>
+        <article><strong>Merchandise</strong>Black staff shirt with small chest mark; one-color M on towels and bottles; no effects on the logo.</article>
+        <article><strong>Venue signage</strong>High contrast, activity name, readable wayfinding and clear space around the identity.</article>
+      </div>
+      <div class="checklist" style="margin-top:14px">
+        <article class="yes"><strong>DO</strong><ul><li>Keep the logo proportions and core palette.</li><li>Use short, active copy.</li><li>Pair status colors with text or icons.</li><li>Confirm real operational details.</li></ul></article>
+        <article class="no"><strong>DON'T</strong><ul><li>Invent addresses, phone numbers, hours or offers.</li><li>Use color as the only status cue.</li><li>Recolor, stretch or add effects to the mark.</li><li>Claim device-local bookings are confirmed.</li></ul></article>
+      </div>
+    </section>
+    <section>
+      <div class="kicker">07 · Voice and launch readiness</div>
+      <h2>Confident about the game. Kind to the people.</h2>
+      <p class="lede">Use a welcoming, active voice: “Pick your game. Bring your people.” Keep headlines playful, and make prices, policies, schedules and booking status exact.</p>
+      <div class="rule">
+        <article><strong>Current product</strong>Static front end; browser-local booking history; no shared inventory, payment processing or admin dashboard.</article>
+        <article><strong>Sample scheduling</strong>Displayed times are not live availability. Confirm operating hours and connect a shared reservation system before taking real bookings.</article>
+        <article><strong>Confirm before launch</strong>Real contact details, exact address, prices, equipment capacity, room/package details, gym memberships, offer terms, image rights and privacy handling.</article>
+      </div>
+      <p class="note">Displayed Egyptian prices are estimates converted from the previous MAD schedule at a reference rate on 4 Dec 2026. Confirm all rates with the club before public advertising. Promotional codes are inactive until approved terms are supplied.</p>
+    </section>
+  </main>
+  <footer><strong>MARO CITY · PLAY. COMPETE. REPEAT.</strong><span>Brand identity · Edition 01 · Cairo, Egypt</span></footer>
+</body>
+</html>

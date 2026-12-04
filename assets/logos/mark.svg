@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Maro City M mark</title>
+  <g transform="rotate(-4 32 32)">
+    <rect x="7" y="7" width="50" height="50" rx="13" fill="#B7FF32"/>
+    <text x="32" y="47" fill="#101010" font-family="Space Grotesk, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-4" text-anchor="middle">M</text>
+  </g>
+</svg>

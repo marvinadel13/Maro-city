@@ -1,8 +1,11 @@
 "use strict";
 
-/* Replace this sample number with the club's WhatsApp number (country code, no +). */
-const WHATSAPP_NUMBER = "212600000000";
-const STORAGE_KEY = "maro-city-bookings-v1";
+/* Add the club's real Egyptian WhatsApp number (country code, no +) before launch. */
+const WHATSAPP_NUMBER = "";
+const CLUB_PHONE = "";
+const STORAGE_KEY = "maro-city-bookings-egypt-v2";
+const LEGACY_STORAGE_KEY = "maro-city-bookings-v1";
+const MAD_TO_EGP_RATE = 5.330648;
 const OPEN_MINUTES = 10 * 60;
 const CLOSE_MINUTES = 26 * 60;
 const MAX_BOOKING_DAYS = 60;
@@ -15,8 +18,8 @@ const ACTIVITIES = {
     icon: "ball",
     resourceLabel: "Choose a pitch",
     resources: [
-      { id: "pitch-1", name: "Pitch 1", capacity: 1, offPeak: 250, peak: 300 },
-      { id: "pitch-2", name: "Pitch 2", capacity: 1, offPeak: 250, peak: 300 }
+      { id: "pitch-1", name: "Pitch 1", capacity: 1, offPeak: 1330, peak: 1600 },
+      { id: "pitch-2", name: "Pitch 2", capacity: 1, offPeak: 1330, peak: 1600 }
     ],
     durations: [
       { value: 1, label: "1 hour" },
@@ -32,8 +35,8 @@ const ACTIVITIES = {
     icon: "racket",
     resourceLabel: "Choose a court",
     resources: [
-      { id: "court-1", name: "Padel Court 1", capacity: 1, offPeak: 180, peak: 220 },
-      { id: "court-2", name: "Padel Court 2", capacity: 1, offPeak: 180, peak: 220 }
+      { id: "court-1", name: "Padel Court 1", capacity: 1, offPeak: 960, peak: 1170 },
+      { id: "court-2", name: "Padel Court 2", capacity: 1, offPeak: 960, peak: 1170 }
     ],
     durations: [
       { value: 1.5, label: "90 minutes" },
@@ -48,10 +51,10 @@ const ACTIVITIES = {
     icon: "gamepad",
     resourceLabel: "Choose your space",
     resources: [
-      { id: "ps5-lounge", name: "PS5 Lounge", detail: "14 consoles", capacity: 14, offPeak: 35, peak: 45 },
-      { id: "vip-room-1", name: "VIP Room 1", detail: "2 consoles", capacity: 2, offPeak: 60, peak: 60 },
-      { id: "vip-room-2", name: "VIP Room 2", detail: "2 consoles", capacity: 2, offPeak: 60, peak: 60 },
-      { id: "royal-room", name: "Royal Room", detail: "2 consoles", capacity: 2, offPeak: 100, peak: 100 }
+      { id: "ps5-lounge", name: "PS5 Lounge", capacity: 14, offPeak: 190, peak: 240 },
+      { id: "vip-room-1", name: "VIP Room 1", capacity: 2, offPeak: 320, peak: 320 },
+      { id: "vip-room-2", name: "VIP Room 2", capacity: 2, offPeak: 320, peak: 320 },
+      { id: "royal-room", name: "Royal Room", capacity: 2, offPeak: 530, peak: 530 }
     ],
     durations: [
       { value: 1, label: "1 hour" },
@@ -70,14 +73,14 @@ const ACTIVITIES = {
     icon: "monitor",
     resourceLabel: "Choose a gaming zone",
     resources: [
-      { id: "pc-zone-a", name: "PC Zone A", detail: "15 gaming PCs", capacity: 15, offPeak: 25, peak: 25 },
-      { id: "pc-zone-b", name: "PC Zone B", detail: "15 gaming PCs", capacity: 15, offPeak: 25, peak: 25 }
+      { id: "pc-zone-a", name: "PC Zone A", capacity: 15, offPeak: 130, peak: 130 },
+      { id: "pc-zone-b", name: "PC Zone B", capacity: 15, offPeak: 130, peak: 130 }
     ],
     durations: [
       { value: 1, label: "1 hour" },
       { value: 2, label: "2 hours" },
-      { value: 3, label: "3 hours · 60 MAD deal" },
-      { value: 5, label: "5 hours · 100 MAD deal" }
+      { value: 3, label: "3 hours · 320 EGP package" },
+      { value: 5, label: "5 hours · 530 EGP package" }
     ],
     quantity: true,
     quantityLabel: "PC stations",
@@ -90,8 +93,8 @@ const PRICING = {
     {
       name: "Daytime pitch",
       badge: "Before 17:00",
-      price: "250",
-      unit: "MAD / hour",
+      price: "1,330",
+      unit: "EGP / hour",
       description: "The full pitch for your squad, with time to settle the score.",
       features: ["Private five-a-side pitch", "Up to 90 minutes or longer", "Pay at the venue"],
       resource: "pitch-1",
@@ -100,8 +103,8 @@ const PRICING = {
     {
       name: "Prime-time pitch",
       badge: "Most popular",
-      price: "300",
-      unit: "MAD / hour",
+      price: "1,600",
+      unit: "EGP / hour",
       description: "Peak-hour football under the lights. Bring your best game.",
       features: ["Available from 17:00", "Two pitches to choose from", "Instant booking request"],
       resource: "pitch-1",
@@ -111,8 +114,8 @@ const PRICING = {
     {
       name: "The full battle",
       badge: "2 hours",
-      price: "500",
-      unit: "MAD from",
+      price: "2,660",
+      unit: "EGP from",
       description: "Two hours, one pitch and absolutely no excuses at full-time.",
       features: ["120 minutes of play", "Off-peak starting price", "Great for tournaments"],
       resource: "pitch-1",
@@ -123,8 +126,8 @@ const PRICING = {
     {
       name: "Daytime padel",
       badge: "Before 17:00",
-      price: "180",
-      unit: "MAD / 90 min",
+      price: "960",
+      unit: "EGP / 90 min",
       description: "A court for four players and ninety minutes of quick rallies.",
       features: ["Private padel court", "90-minute session", "All levels welcome"],
       resource: "court-1",
@@ -133,8 +136,8 @@ const PRICING = {
     {
       name: "Prime-time padel",
       badge: "Most popular",
-      price: "220",
-      unit: "MAD / 90 min",
+      price: "1,170",
+      unit: "EGP / 90 min",
       description: "The evening slot for your weekly padel ritual and rematch.",
       features: ["Available from 17:00", "Two courts to choose from", "Easy group booking"],
       resource: "court-1",
@@ -144,8 +147,8 @@ const PRICING = {
     {
       name: "Padel marathon",
       badge: "3 hours",
-      price: "360",
-      unit: "MAD from",
+      price: "1,920",
+      unit: "EGP from",
       description: "Two full sessions for when one match is never enough.",
       features: ["Two 90-minute sessions", "Same court, no rushing", "Off-peak starting price"],
       resource: "court-1",
@@ -155,21 +158,21 @@ const PRICING = {
   ps5: [
     {
       name: "PS5 Lounge",
-      badge: "14 consoles",
-      price: "35",
-      unit: "MAD / player / hour",
+      badge: "Session rate",
+      price: "190",
+      unit: "EGP / player / hour",
       description: "Jump into the action with your friends in our social gaming lounge.",
-      features: ["PlayStation 5 console", "45 MAD from 17:00", "Book up to 8 stations"],
+      features: ["PlayStation gaming", "Rate varies by time", "Per player / hour"],
       resource: "ps5-lounge",
       duration: 1
     },
     {
       name: "VIP Room",
       badge: "Private for you",
-      price: "60",
-      unit: "MAD / player / hour",
+      price: "320",
+      unit: "EGP / player / hour",
       description: "Your own private space, your games and nobody interrupting the squad.",
-      features: ["Two private VIP rooms", "Two PS5s per room", "Same price all day"],
+      features: ["Private gaming option", "PlayStation session", "Same price all day"],
       resource: "vip-room-1",
       duration: 1,
       featured: true
@@ -177,10 +180,10 @@ const PRICING = {
     {
       name: "Royal Room",
       badge: "The top tier",
-      price: "100",
-      unit: "MAD / player / hour",
+      price: "530",
+      unit: "EGP / player / hour",
       description: "The premium Maro City experience for your most important sessions.",
-      features: ["Exclusive Royal Room", "Two PS5 stations", "Premium private setup"],
+      features: ["Premium gaming option", "PlayStation session", "Private setup"],
       resource: "royal-room",
       duration: 1
     }
@@ -189,28 +192,28 @@ const PRICING = {
     {
       name: "Quick session",
       badge: "1 hour",
-      price: "25",
-      unit: "MAD / player",
+      price: "130",
+      unit: "EGP / player",
       description: "One hour on a high-performance gaming PC. Log in and lock in.",
-      features: ["30 gaming PCs", "Two zones to choose from", "Squad seating available"],
+      features: ["PC gaming session", "Gaming zone", "Per player / hour"],
       resource: "pc-zone-a",
       duration: 1
     },
     {
       name: "Triple session",
-      badge: "Save 15 MAD",
-      price: "60",
-      unit: "MAD / player",
+      badge: "3-hour package",
+      price: "320",
+      unit: "EGP / player",
       description: "Three hours of play for less. More time for one more match.",
-      features: ["Three full hours", "Automatic package price", "Book up to 10 PCs"],
+      features: ["Three full hours", "Automatic package price", "Per player / hour"],
       resource: "pc-zone-a",
       duration: 3
     },
     {
-      name: "Night owl deal",
-      badge: "Best value",
-      price: "100",
-      unit: "MAD / player",
+      name: "Five-hour package",
+      badge: "Package rate",
+      price: "530",
+      unit: "EGP / player",
       description: "Five full hours of PC gaming for one simple price per player.",
       features: ["Five full hours", "Automatic package price", "Perfect for your squad"],
       resource: "pc-zone-a",
@@ -227,12 +230,12 @@ const state = {
   quantity: 1,
   date: "",
   start: null,
-  promoCode: null,
   lastBooking: null
 };
 
 const ARABIC = {
-  "Open daily": "مفتوح يوميًا",
+  "Opening hours": "ساعات العمل",
+  "To be confirmed": "سيتم التأكيد",
   "Football · Padel · PS5 · PC gaming · Gym": "كرة القدم · بادل · PS5 · ألعاب الكمبيوتر · الجيم",
   "Maro City home": "الصفحة الرئيسية لمارو سيتي",
   "Main navigation": "القائمة الرئيسية",
@@ -261,7 +264,7 @@ const ARABIC = {
   "padel.": "بادل.",
   "PS5 session.": "جلسة PS5.",
   "PC session.": "جلسة الكمبيوتر.",
-  "MAD": "درهم",
+  "EGP": "جنيه مصري",
   "unavailable": "غير متاح",
   "Pick your": "اختر",
   "From": "ابتداءً من",
@@ -270,16 +273,20 @@ const ARABIC = {
   "My": "حجوزاتي",
   "bookings.": "",
   "Maro City. All rights reserved.": "مارو سيتي. جميع الحقوق محفوظة.",
-  "250 MAD": "250 درهم",
-  "180 MAD": "180 درهم",
-  "35 MAD": "35 درهم",
-  "25 MAD": "25 درهم",
+  "1,330 EGP": "1,330 جنيه",
+  "1,600 EGP": "1,600 جنيه",
+  "960 EGP": "960 جنيه",
+  "2,660 EGP": "2,660 جنيه",
+  "1,920 EGP": "1,920 جنيه",
+  "1,170 EGP": "1,170 جنيه",
+  "320 EGP": "320 جنيه",
+  "190 EGP": "190 جنيه",
+  "130 EGP": "130 جنيه",
+  "530 EGP": "530 جنيه",
   "/ hour": "/ ساعة",
   "/ 90 min": "/ 90 دقيقة",
   "Time": "الوقت",
   "Your language preference could not be saved.": "تعذّر حفظ إعداد اللغة.",
-  "MARO10 applied · 10% off your session.": "تم تطبيق MARO10 · خصم 10% على جلستك.",
-  "EARLY20 applied · 20% off your session.": "تم تطبيق EARLY20 · خصم 20% على جلستك.",
   "Your city. Your game.": "مدينتك. لعبتك.",
   "PLAY.": "العب.",
   "COMPETE.": "نافس.",
@@ -287,18 +294,15 @@ const ARABIC = {
   "Five ways to bring your people together. One destination for football, padel, gaming and training.": "خمس تجارب تجمعك بأصدقائك. وجهة واحدة لكرة القدم والبادل والألعاب الإلكترونية والتمرين.",
   "Book your session": "احجز جلستك",
   "Explore the club": "اكتشف النادي",
-  "Club statistics": "إحصائيات النادي",
-  "Football &": "كرة القدم و",
-  "padel courts": "ملاعب البادل",
-  "PS5 &": "أجهزة PS5 و",
-  "gaming stations": "محطات الألعاب",
-  "Days a week": "أيام في الأسبوع",
-  "of pure play": "من اللعب الممتع",
+  "Club experiences": "تجارب النادي",
+  "pitches": "ملاعب",
+  "courts": "ملاعب",
+  "Ways to": "طرق",
+  "play & train": "للعب والتمرين",
   "Football player striking a ball on the pitch": "لاعب كرة قدم يركل الكرة في الملعب",
   "MARO CITY · EST. FOR THE LOVE OF THE GAME": "مارو سيتي · تأسسنا حبًا باللعب",
-  "Today at Maro City": "اليوم في مارو سيتي",
-  "All experiences open": "جميع التجارب متاحة",
-  "10:00 — late night": "10:00 — وقت متأخر",
+  "Choose your experience": "اختر تجربتك",
+  "Booking requests only": "طلبات الحجز فقط",
   "GOOD GAMES · GREAT PEOPLE · ": "ألعاب رائعة · أصدقاء رائعون · ",
   "01 city.": "مدينة واحدة.",
   "Every kind": "كل أنواع",
@@ -324,12 +328,12 @@ const ARABIC = {
   "Quick rallies, easy laughs and your new favorite weekly ritual.": "تبادلات سريعة وضحكات جميلة، وموعدك الأسبوعي المفضل الجديد.",
   " / 90 min": " / 90 دقيقة",
   "Book a padel court": "احجز ملعب بادل",
-  "20 PS5 consoles": "20 جهاز PS5",
+  "PlayStation zone": "منطقة بلايستيشن",
   "PlayStation controller and gaming setup": "يد تحكم بلايستيشن وتجهيزات ألعاب",
   "PS5 experience": "تجربة PS5",
-  "Squad up in the lounge, a private VIP room or the Royal room.": "العب مع أصدقائك في الصالة أو غرفة VIP خاصة أو الغرفة الملكية.",
+  "Bring your squad together for a console gaming session and a little friendly competition.": "اجمع فريقك لجلسة ألعاب جماعية وبعض المنافسة الودية.",
   "Book a PS5 session": "احجز جلسة PS5",
-  "30 gaming PCs": "30 جهاز كمبيوتر للألعاب",
+  "PC gaming zone": "منطقة ألعاب الكمبيوتر",
   "High performance gaming PC setup": "جهاز كمبيوتر عالي الأداء للألعاب",
   "Powerful setups, smooth gameplay and your whole squad online.": "أجهزة قوية ولعب سلس وفريقك كاملًا متصل بالإنترنت.",
   "Book a gaming PC": "احجز جهاز ألعاب",
@@ -348,16 +352,16 @@ const ARABIC = {
   "Stay for the vibe.": "وابقَ من أجل الأجواء.",
   "Maro City brings your favorite ways to play under one roof. Train, compete, celebrate or simply hang out—this is your home turf.": "تجمع مارو سيتي تجارب اللعب المفضلة لديك في مكان واحد. تدرّب أو نافس أو احتفل أو استمتع بوقتك—هذا ملعبك.",
   "Something for every squad": "تجربة تناسب كل فريق",
-  "Two pitches, two padel courts, 50 gaming stations and a gym.": "ملعبان لكرة القدم، وملعبان للبادل، و50 محطة ألعاب، وجيم.",
+  "Two football pitches, two padel courts, PC and PlayStation gaming, and a fully equipped gym.": "ملعبان لكرة القدم وملعبان للبادل ومنطقة ألعاب كمبيوتر وبلايستيشن وجيم مجهز بالكامل.",
   "Your space, your style": "مساحتك وبأسلوبك",
-  "Standard gaming, private VIP rooms and the exclusive Royal room.": "ألعاب عادية وغرف VIP خاصة والغرفة الملكية الحصرية.",
+  "PC and PlayStation gaming, football, padel and gym training.": "ألعاب الكمبيوتر وبلايستيشن وكرة القدم والبادل وتمارين الجيم.",
   "Easy from start to play": "من الحجز إلى اللعب بسهولة",
   "Choose your experience, reserve a time and pay at the venue.": "اختر تجربتك واحجز موعدك وادفع في النادي.",
   "Find your next session": "اعثر على جلستك القادمة",
   "Simple, clear pricing": "أسعار واضحة وبسيطة",
   "Know the score": "اعرف التكلفة",
   "before you play.": "قبل أن تلعب.",
-  "See clear session rates across our games, with gym membership details coming soon.": "تعرّف على أسعار جلسات الألعاب بوضوح، وتفاصيل اشتراكات الجيم قريبًا.",
+  "Explore indicative session rates across our games. Confirm prices and gym membership details with the club.": "استكشف أسعار الجلسات التقديرية، وأكّد الأسعار واشتراكات الجيم مع النادي.",
   "Pricing categories": "فئات الأسعار",
   "Football": "كرة القدم",
   "Padel": "بادل",
@@ -366,31 +370,36 @@ const ARABIC = {
   "Prices coming soon": "الأسعار قريبًا",
   "Gym prices are being finalized.": "يجري تحديد أسعار الجيم.",
   "Free weights": "أوزان حرة",
-  "Prices are in Moroccan dirhams. Off-peak rates apply before 17:00. Gym membership prices coming soon. Pay at the venue.": "الأسعار بالدرهم المغربي. تطبق أسعار الأوقات الهادئة قبل 17:00. أسعار اشتراكات الجيم قريبًا. الدفع في النادي.",
-  "More play, less pay": "لعب أكثر بتكلفة أقل",
-  "Offers worth": "عروض تستحق",
-  "showing up for.": "أن تأتي من أجلها.",
+  "Prices, time bands and legacy room/package options are estimates and need club confirmation. Gym membership prices are not provided. Pay at the venue.": "الأسعار والفترات الزمنية وخيارات الغرف والباقات القديمة تقديرية وتحتاج إلى تأكيد النادي. أسعار اشتراكات الجيم غير متوفرة. الدفع في النادي.",
+  "Offers & packages": "العروض والباقات",
+  "Good things are": "أشياء رائعة",
+  "in the works.": "قيد التجهيز.",
   "View my bookings": "عرض حجوزاتي",
   "New players": "لاعبون جدد",
-  "% OFF": "% خصم",
-  "Your first session": "جلستك الأولى",
-  "Take 10% off any experience when you make your first Maro City booking.": "احصل على خصم 10% على أي تجربة عند إجراء أول حجز لك في مارو سيتي.",
-  "Tap to copy code": "اضغط لنسخ الرمز",
-  "Early squad": "الفريق المبكر",
-  "Daytime pitch deal": "عرض الملاعب النهاري",
-  "Save 20% on football and padel, Sunday to Thursday before 18:00.": "وفّر 20% على كرة القدم والبادل من الأحد إلى الخميس قبل الساعة 18:00.",
-  "Night owls": "عشاق السهر",
-  "Five-hour PC session": "جلسة كمبيوتر لخمس ساعات",
-  "Five full hours of PC gaming for only 100 MAD per player. Squad up and stay late.": "خمس ساعات كاملة من ألعاب الكمبيوتر مقابل 100 درهم فقط لكل لاعب. اجمع فريقك والعب حتى وقت متأخر.",
-  "Book the night deal": "احجز عرض السهرة",
-  "Automatically applied": "يُطبّق تلقائيًا",
+  "Soon": "قريبًا",
+  "First-session offers": "عروض الجلسة الأولى",
+  "Promotional terms will be shared once confirmed by Maro City.": "ستُعلن شروط العروض بعد تأكيدها من مارو سيتي.",
+  "Coming soon": "قريبًا",
+  "No active discount": "لا توجد خصومات متاحة حاليًا",
+  "Packages": "الباقات",
+  "Club packages": "باقات النادي",
+  "Any package or time-based deal will be listed here after its details are verified.": "ستُعرض الباقات والعروض الزمنية بعد التحقق من تفاصيلها.",
+  "PC gaming": "ألعاب الكمبيوتر",
+  "Estimate": "تقديري",
+  "Multi-hour sessions": "جلسات متعددة الساعات",
+  "Explore multi-hour PC options in the pricing section. All displayed rates need club confirmation.": "استكشف خيارات ألعاب الكمبيوتر متعددة الساعات في قسم الأسعار. يجب تأكيد الأسعار من النادي.",
+  "Request a session": "اطلب جلسة",
+  "Availability is not live": "التوافر غير مباشر",
   "Your next game, sorted": "لعبتك القادمة أصبحت جاهزة",
   "From here to ": "من هنا إلى ",
   "game on.": "هيا نلعب!",
   "Choose your game": "اختر لعبتك",
   "Football, padel, PS5 or PC. Pick the experience that fits your squad.": "كرة القدم أو البادل أو PS5 أو الكمبيوتر. اختر التجربة المناسبة لفريقك.",
-  "Find your time": "اختر موعدك",
-  "Select a date, duration and available slot. Your price updates instantly.": "اختر التاريخ والمدة والموعد المتاح. سيتحدث السعر فورًا.",
+  "Request a time": "اطلب موعدًا",
+  "Sample times · confirm with club": "مواعيد تجريبية · أكّدها مع النادي",
+  "Request time": "طلب موعد",
+  "Already requested here": "تم طلبه على هذا الجهاز",
+  "Choose a date and sample time. The club must confirm availability.": "اختر التاريخ وموعدًا تجريبيًا، ويجب تأكيد التوافر من النادي.",
   "Show up & play": "تعال والعب",
   "Send your request on WhatsApp, get confirmation and pay at the venue.": "أرسل طلبك عبر واتساب، واحصل على التأكيد، وادفع في النادي.",
   "Your game plan": "خطتك للعب",
@@ -400,7 +409,16 @@ const ARABIC = {
   "No account needed.": "لا حاجة إلى حساب.",
   "Your phone number is your key.": "رقم هاتفك هو مفتاحك.",
   "Phone number": "رقم الهاتف",
-  "e.g. +212 6 12 34 56 78": "مثال: ‎+212 6 12 34 56 78",
+  "Session rate": "سعر الجلسة",
+  "Rate varies by time": "يختلف السعر حسب الموعد",
+  "Per player / hour": "لكل لاعب / ساعة",
+  "Private gaming option": "خيار ألعاب خاص",
+  "PlayStation session": "جلسة بلايستيشن",
+  "Same price all day": "السعر نفسه طوال اليوم",
+  "Premium gaming option": "خيار ألعاب مميز",
+  "Private setup": "تجهيز خاص",
+  "Gaming zone": "منطقة ألعاب",
+  "e.g. +20 10 1234 5678": "مثال: ‎+20 10 1234 5678",
   "Find bookings": "ابحث عن الحجوزات",
   "Ready when you are": "نحن جاهزون متى كنت جاهزًا",
   "Your upcoming Maro City sessions will appear here.": "ستظهر هنا جلساتك القادمة في مارو سيتي.",
@@ -408,19 +426,17 @@ const ARABIC = {
   "Find your way to fun": "طريقك إلى المتعة",
   "Your next game is": "لعبتك القادمة",
   "closer than you think.": "أقرب مما تتخيل.",
-  "Come for a quick match, a late-night session or a full day with your favorite people.": "تعال لمباراة سريعة أو جلسة ليلية أو يوم كامل مع الأشخاص المفضلين لديك.",
+  "Maro City is based in Cairo, Egypt. Ask the club to confirm its exact address and opening hours before visiting.": "تقع مارو سيتي في القاهرة، مصر. يُرجى التأكد من العنوان الدقيق وساعات العمل من النادي قبل الزيارة.",
   "Find us": "موقعنا",
-  "Maro City · Your City, Morocco": "مارو سيتي · مدينتك، المغرب",
-  "Opening hours": "ساعات العمل",
-  "Every day · 10:00 — 02:00": "يوميًا · 10:00 — 02:00",
+  "Maro City · Cairo, Egypt": "مارو سيتي · القاهرة، مصر",
+  "Cairo": "القاهرة",
+  "Contact number coming soon": "رقم التواصل قريبًا",
+  "WhatsApp number coming soon": "رقم واتساب قريبًا",
   "Call the club": "اتصل بالنادي",
-  "Get directions": "احصل على الاتجاهات",
-  "Stylized map showing Maro City location": "خريطة توضيحية لموقع مارو سيتي",
-  "City center": "وسط المدينة",
-  "Your neighborhood": "حيّك",
+  "Search Maro City in Cairo": "ابحث عن مارو سيتي في القاهرة",
+  "Illustrative graphic; exact venue address pending confirmation": "رسم توضيحي؛ العنوان الدقيق للنادي بانتظار التأكيد",
+  "Exact address pending": "العنوان الدقيق قيد التأكيد",
   "MARO CITY": "مارو سيتي",
-  "See you on the pitch": "نراك في الملعب",
-  "Open today": "مفتوح اليوم",
   "The only thing missing is you": "أنت فقط ما ينقصنا",
   "READY TO": "هل أنت مستعد",
   "MAKE IT COUNT?": "لتصنع الفرق؟",
@@ -431,6 +447,7 @@ const ARABIC = {
   "Your club": "ناديك",
   "Follow the action": "تابع أجواء اللعب",
   "Instagram": "إنستغرام",
+  "Instagram · official profile coming soon": "إنستغرام · الحساب الرسمي قريبًا",
   "Call us": "اتصل بنا",
   "All rights reserved.": "جميع الحقوق محفوظة.",
   "Play hard. Be kind. Repeat.": "العب بحماس. كن لطيفًا. وكرر.",
@@ -443,11 +460,7 @@ const ARABIC = {
   "Date": "التاريخ",
   "Duration": "المدة",
   "Players / stations": "اللاعبون / الأجهزة",
-  "Pick an available time": "اختر موعدًا متاحًا",
   "unavailable": "غير متاح",
-  "Available": "متاح",
-  "Unavailable": "غير متاح",
-  "Open until 02:00": "مفتوح حتى 02:00",
   "Your details": "بياناتك",
   "Full name": "الاسم الكامل",
   "Your name": "اسمك",
@@ -466,7 +479,8 @@ const ARABIC = {
   "No online payment. Pay at the venue.": "لا يوجد دفع إلكتروني. ادفع في النادي.",
   "Select a time to continue": "اختر موعدًا للمتابعة",
   "Request booking · ": "اطلب الحجز · ",
-  "Your request is saved on this device. Final confirmation happens on WhatsApp.": "سيُحفظ طلبك على هذا الجهاز. يتم التأكيد النهائي عبر واتساب.",
+  "Sample times are not live availability. Your request is saved on this device and must be confirmed by the club.": "المواعيد تجريبية وليست توافرًا مباشرًا. يُحفظ طلبك على هذا الجهاز ويجب تأكيده من النادي.",
+  "Your request is saved on this device. The club must confirm the details before your session. Your reference is:": "تم حفظ طلبك على هذا الجهاز. يجب أن يؤكد النادي التفاصيل قبل جلستك. رقم الطلب:",
   "Close confirmation": "إغلاق التأكيد",
   "Request saved": "تم حفظ الطلب",
   "You’re nearly": "أوشكت على",
@@ -482,12 +496,12 @@ const ARABIC = {
   "Cancel": "إلغاء",
   "No bookings found": "لم يتم العثور على حجوزات",
   "We couldn't find a session for that number on this device.": "لم نعثر على جلسة لهذا الرقم على هذا الجهاز.",
-  "Choose a date to see available times.": "اختر تاريخًا لعرض المواعيد المتاحة.",
+  "Choose a date to see sample request times.": "اختر تاريخًا لعرض مواعيد الطلب التجريبية.",
   "No times fit this duration. Try a shorter session.": "لا توجد مواعيد تناسب هذه المدة. جرّب جلسة أقصر.",
   "Choose a time · ": "اختر موعدًا · ",
   "Package deal": "عرض الباقة",
   "Automatic package deal": "عرض الباقة التلقائي",
-  "MARO10 for 10% off · EARLY20 for eligible pitches.": "استخدم MARO10 لخصم 10% أو EARLY20 للملاعب المشمولة.",
+  "No active promo codes. Offers are pending confirmation.": "لا توجد رموز خصم فعّالة. العروض بانتظار التأكيد.",
   " is applied to this session.": " مطبق على هذه الجلسة.",
   "1 hour": "ساعة واحدة",
   "1 hour 30 min": "ساعة و30 دقيقة",
@@ -496,8 +510,8 @@ const ARABIC = {
   "2 × 90 minutes": "جلستان × 90 دقيقة",
   "3 hours": "3 ساعات",
   "5 hours": "5 ساعات",
-  "3 hours · 60 MAD deal": "3 ساعات · عرض 60 درهمًا",
-  "5 hours · 100 MAD deal": "5 ساعات · عرض 100 درهم",
+  "3 hours · 320 EGP package": "باقة 3 ساعات · 320 جنيهًا",
+  "5 hours · 530 EGP package": "باقة 5 ساعات · 530 جنيهًا",
   "Choose a pitch": "اختر ملعبًا",
   "Choose a court": "اختر ملعب بادل",
   "Choose your space": "اختر مساحتك",
@@ -514,13 +528,8 @@ const ARABIC = {
   "Royal Room": "الغرفة الملكية",
   "PC Zone A": "منطقة الكمبيوتر A",
   "PC Zone B": "منطقة الكمبيوتر B",
-  "14 consoles": "14 جهازًا",
-  "2 consoles": "جهازان",
-  "15 gaming PCs": "15 جهاز كمبيوتر للألعاب",
   "2 pitches": "ملعبان",
   "2 courts": "ملعبا بادل",
-  "20 consoles": "20 جهازًا",
-  "30 PCs": "30 جهاز كمبيوتر",
   "Consoles / players": "الأجهزة / اللاعبون",
   "players": "لاعبون",
   "player": "لاعب",
@@ -530,7 +539,7 @@ const ARABIC = {
   "2 × 90m": "جلستان × 90 دقيقة",
   "Daytime pitch": "ملعب نهاري",
   "Before 17:00": "قبل 17:00",
-  "MAD / hour": "درهم / ساعة",
+  "EGP / hour": "جنيه / ساعة",
   "The full pitch for your squad, with time to settle the score.": "ملعب كامل لفريقك ووقت كافٍ لحسم النتيجة.",
   "Private five-a-side pitch": "ملعب كرة قدم خماسية خاص",
   "Up to 90 minutes or longer": "90 دقيقة أو أكثر",
@@ -543,13 +552,13 @@ const ARABIC = {
   "Instant booking request": "طلب حجز فوري",
   "The full battle": "المواجهة الكاملة",
   "2 hours": "ساعتان",
-  "MAD from": "درهم ابتداءً من",
+  "EGP from": "جنيه ابتداءً من",
   "Two hours, one pitch and absolutely no excuses at full-time.": "ساعتان وملعب واحد، ولا أعذار عند صافرة النهاية.",
   "120 minutes of play": "120 دقيقة من اللعب",
   "Off-peak starting price": "سعر بداية الأوقات الهادئة",
   "Great for tournaments": "مثالي للبطولات",
   "Daytime padel": "بادل نهاري",
-  "MAD / 90 min": "درهم / 90 دقيقة",
+  "EGP / 90 min": "جنيه / 90 دقيقة",
   "A court for four players and ninety minutes of quick rallies.": "ملعب لأربعة لاعبين و90 دقيقة من التبادلات السريعة.",
   "Private padel court": "ملعب بادل خاص",
   "90-minute session": "جلسة لمدة 90 دقيقة",
@@ -564,55 +573,41 @@ const ARABIC = {
   "Two 90-minute sessions": "جلستان مدة كل منهما 90 دقيقة",
   "Same court, no rushing": "الملعب نفسه، دون استعجال",
   "PS5 Lounge": "صالة PS5",
-  "MAD / player / hour": "درهم / لاعب / ساعة",
+  "EGP / player / hour": "جنيه / لاعب / ساعة",
   "Jump into the action with your friends in our social gaming lounge.": "انضم إلى أصدقائك في صالة الألعاب الاجتماعية.",
   "PlayStation 5 console": "جهاز PlayStation 5",
-  "45 MAD from 17:00": "45 درهمًا ابتداءً من 17:00",
-  "Book up to 8 stations": "احجز حتى 8 أجهزة",
+  "240 EGP from 17:00": "240 جنيهًا ابتداءً من 17:00",
   "VIP Room": "غرفة VIP",
   "Private for you": "مساحة خاصة بك",
   "Your own private space, your games and nobody interrupting the squad.": "مساحتك الخاصة وألعابك، دون مقاطعة فريقك.",
-  "Two private VIP rooms": "غرفتا VIP خاصتان",
-  "Two PS5s per room": "جهازا PS5 في كل غرفة",
   "Same price all day": "السعر نفسه طوال اليوم",
   "Royal Room": "الغرفة الملكية",
   "The top tier": "تجربة من الطراز الأول",
   "The premium Maro City experience for your most important sessions.": "تجربة مارو سيتي المميزة لأهم جلساتك.",
-  "Exclusive Royal Room": "الغرفة الملكية الحصرية",
-  "Two PS5 stations": "جهازا PS5",
   "Premium private setup": "تجهيز خاص ومميز",
   "Quick session": "جلسة سريعة",
-  "MAD / player": "درهم / لاعب",
+  "EGP / player": "جنيه / لاعب",
   "One hour on a high-performance gaming PC. Log in and lock in.": "ساعة على جهاز ألعاب عالي الأداء. سجّل دخولك وابدأ اللعب.",
   "Two zones to choose from": "منطقتان للاختيار",
   "Squad seating available": "أماكن جلوس متاحة للفريق",
   "Triple session": "جلسة ثلاثية",
-  "Save 15 MAD": "وفّر 15 درهمًا",
+  "3-hour package": "باقة 3 ساعات",
   "Three hours of play for less. More time for one more match.": "ثلاث ساعات من اللعب بسعر أقل، ووقت إضافي لمباراة أخرى.",
   "Three full hours": "ثلاث ساعات كاملة",
   "Automatic package price": "سعر الباقة تلقائي",
-  "Book up to 10 PCs": "احجز حتى 10 أجهزة",
-  "Night owl deal": "عرض السهرة",
-  "Best value": "أفضل قيمة",
+  "Five-hour package": "باقة 5 ساعات",
+  "Package rate": "سعر الباقة",
   "Five full hours of PC gaming for one simple price per player.": "خمس ساعات كاملة من ألعاب الكمبيوتر بسعر موحد لكل لاعب.",
   "Five full hours": "خمس ساعات كاملة",
   "Perfect for your squad": "مثالي لفريقك",
   "Book this session": "احجز هذه الجلسة",
   "Enter a promo code first.": "أدخل رمز الخصم أولًا.",
-  "MARO10 applied · 10% off your session.": "تم تطبيق MARO10 · خصم 10% على جلستك.",
-  "EARLY20 is only valid for football and padel.": "رمز EARLY20 صالح لكرة القدم والبادل فقط.",
-  "Choose a date and time before applying EARLY20.": "اختر التاريخ والموعد قبل تطبيق EARLY20.",
-  "EARLY20 applies Sunday–Thursday before 18:00.": "يسري EARLY20 من الأحد إلى الخميس قبل 18:00.",
-  "EARLY20 applied · 20% off your session.": "تم تطبيق EARLY20 · خصم 20% على جلستك.",
-  "That code is not recognized. Try MARO10 or EARLY20.": "هذا الرمز غير معروف. جرّب MARO10 أو EARLY20.",
+  "Promotional offers are being confirmed. No codes are active right now.": "يجري تأكيد العروض الترويجية. لا توجد رموز فعّالة حاليًا.",
   "Your browser could not save this booking.": "تعذّر على المتصفح حفظ هذا الحجز.",
-  "That time has just become unavailable. Please choose another.": "أصبح هذا الموعد غير متاح للتو. يرجى اختيار موعد آخر.",
-  "EARLY20 was removed because this date is not eligible.": "تمت إزالة EARLY20 لأن هذا التاريخ غير مشمول.",
-  "EARLY20 was removed because this time is not eligible.": "تمت إزالة EARLY20 لأن هذا الموعد غير مشمول.",
+  "That sample time is already requested on this device. Please choose another.": "تم طلب هذا الموعد التجريبي بالفعل على هذا الجهاز. يُرجى اختيار موعد آخر.",
   "Booking reference copied.": "تم نسخ رقم الحجز.",
   "Calendar file downloaded.": "تم تنزيل ملف التقويم.",
   "Could not copy automatically. Please copy it manually.": "تعذر النسخ تلقائيًا. يرجى نسخه يدويًا.",
-  "That time has just become unavailable. Please choose another.": "أصبح هذا الموعد غير متاح للتو. يرجى اختيار موعد آخر.",
   "Booking ": "الحجز ",
   "Experience: ": "التجربة: ",
   "Space: ": "المكان: ",
@@ -690,6 +685,7 @@ function applyLanguage(language) {
   renderTimeSlots();
   updateSummary();
   renderBookings();
+  configureContactLinks();
   try {
     localStorage.setItem(LANGUAGE_KEY, currentLanguage);
   } catch (error) {
@@ -716,6 +712,23 @@ function icon(name) {
   return `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
 }
 
+function configureContactLinks() {
+  $$("[data-contact-link]").forEach(link => {
+    const label = $("span", link);
+    if (CLUB_PHONE) {
+      const phone = CLUB_PHONE.replace(/\D/g, "");
+      link.href = `tel:+${phone}`;
+      link.removeAttribute("aria-disabled");
+      if (label) label.textContent = `+${phone}`;
+      return;
+    }
+
+    link.removeAttribute("href");
+    link.setAttribute("aria-disabled", "true");
+    if (label) label.textContent = t("Contact number coming soon");
+  });
+}
+
 function toISODate(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
@@ -733,7 +746,7 @@ function addDays(dateString, days) {
 
 function formatDate(dateString, includeYear = true) {
   if (!dateString) return t("Choose a date");
-  return new Intl.DateTimeFormat(currentLanguage === "ar" ? "ar-MA" : "en-GB", {
+  return new Intl.DateTimeFormat(currentLanguage === "ar" ? "ar-EG" : "en-GB", {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -747,8 +760,8 @@ function formatTime(totalMinutes) {
 }
 
 function formatMoney(amount) {
-  const locale = currentLanguage === "ar" ? "ar-MA" : "en-US";
-  const currency = currentLanguage === "ar" ? " د.م." : " MAD";
+  const locale = currentLanguage === "ar" ? "ar-EG" : "en-US";
+  const currency = currentLanguage === "ar" ? " ج.م." : " EGP";
   return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.round(amount))}${currency}`;
 }
 
@@ -777,8 +790,30 @@ function getResource(activityKey = state.activity, resourceId = state.resourceId
 
 function getBookings() {
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(stored) ? stored : [];
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current !== null) {
+      const stored = JSON.parse(current);
+      return Array.isArray(stored) ? stored : [];
+    }
+
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || "[]");
+    if (!Array.isArray(legacy)) return [];
+    const migrated = legacy.map(booking => {
+      if (booking.currencyCode === "EGP") return booking;
+      const toEGP = amount => Math.round(Number(amount) * MAD_TO_EGP_RATE / 10) * 10;
+      return {
+        ...booking,
+        subtotal: toEGP(booking.subtotal),
+        discount: toEGP(booking.discount),
+        total: toEGP(booking.total),
+        durationLabel: String(booking.durationLabel || "")
+          .replace("60 MAD", "320 EGP")
+          .replace("100 MAD", "530 EGP"),
+        currencyCode: "EGP"
+      };
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return migrated;
   } catch (error) {
     return [];
   }
@@ -806,8 +841,6 @@ function calculatePricing(activityKey = state.activity, options = {}) {
   const duration = Number(options.duration ?? state.duration);
   const quantity = activity.quantity ? Number(options.quantity ?? state.quantity) : 1;
   const start = options.start !== undefined ? options.start : state.start;
-  const date = options.date || state.date;
-  const promoCode = options.promoCode !== undefined ? options.promoCode : state.promoCode;
   let baseTotal = 0;
 
   if (activity.quantity) {
@@ -826,52 +859,23 @@ function calculatePricing(activityKey = state.activity, options = {}) {
   }
 
   let automaticDiscount = 0;
-  if (activityKey === "pc" && duration === 3) automaticDiscount = Math.max(0, baseTotal - 60 * quantity);
-  if (activityKey === "pc" && duration === 5) automaticDiscount = Math.max(0, baseTotal - 100 * quantity);
+  if (activityKey === "pc" && duration === 3) automaticDiscount = Math.max(0, baseTotal - 320 * quantity);
+  if (activityKey === "pc" && duration === 5) automaticDiscount = Math.max(0, baseTotal - 530 * quantity);
 
-  let promoDiscount = 0;
   let appliedOffer = automaticDiscount > 0 ? "Automatic package deal" : "";
-  if (promoCode === "MARO10") {
-    promoDiscount = baseTotal * 0.10;
-  }
-  if (promoCode === "EARLY20" && isEarlyPromoEligible(activityKey, date, start)) {
-    promoDiscount = baseTotal * 0.20;
-  }
-
-  const discount = Math.max(automaticDiscount, promoDiscount);
-  if (promoDiscount >= automaticDiscount && promoDiscount > 0) appliedOffer = promoCode;
 
   return {
     subtotal: Math.round(baseTotal),
-    discount: Math.round(discount),
-    total: Math.max(0, Math.round(baseTotal - discount)),
+    discount: Math.round(automaticDiscount),
+    total: Math.max(0, Math.round(baseTotal - automaticDiscount)),
     appliedOffer
   };
-}
-
-function isEarlyPromoEligible(activityKey = state.activity, date = state.date, start = state.start) {
-  if (!["football", "padel"].includes(activityKey) || !date || start === null) return false;
-  const day = parseISODate(date).getDay();
-  return [0, 1, 2, 3, 4].includes(day) && start < 18 * 60;
 }
 
 function validatePromo(code) {
   const normalized = code.trim().toUpperCase();
   if (!normalized) return { valid: false, message: t("Enter a promo code first.") };
-  if (normalized === "MARO10") return { valid: true, code: normalized, message: t("MARO10 applied · 10% off your session.") };
-  if (normalized === "EARLY20") {
-    if (!["football", "padel"].includes(state.activity)) {
-      return { valid: false, message: t("EARLY20 is only valid for football and padel.") };
-    }
-    if (!state.date || state.start === null) {
-      return { valid: false, message: t("Choose a date and time before applying EARLY20.") };
-    }
-    if (!isEarlyPromoEligible()) {
-      return { valid: false, message: t("EARLY20 applies Sunday–Thursday before 18:00.") };
-    }
-    return { valid: true, code: normalized, message: t("EARLY20 applied · 20% off your session.") };
-  }
-  return { valid: false, message: t("That code is not recognized. Try MARO10 or EARLY20.") };
+  return { valid: false, message: t("Promotional offers are being confirmed. No codes are active right now.") };
 }
 
 function renderPricing(activityKey) {
@@ -924,7 +928,7 @@ function renderActivityPicker() {
     <button class="activity-option${state.activity === key ? " active" : ""}" type="button" data-activity="${key}" aria-pressed="${state.activity === key}">
       ${icon(activity.icon)}
       <strong>${escapeHTML(t(activity.shortName))}</strong>
-      <small>${escapeHTML(t(key === "football" ? "2 pitches" : key === "padel" ? "2 courts" : key === "ps5" ? "20 consoles" : "30 PCs"))}</small>
+      <small>${escapeHTML(t(key === "football" ? "2 pitches" : key === "padel" ? "2 courts" : key === "ps5" ? "PlayStation zone" : key === "pc" ? "PC gaming zone" : "Gym"))}</small>
     </button>
   `).join("");
 }
@@ -1000,7 +1004,7 @@ function isSlotAvailable(date, start, duration = state.duration, resourceId = st
 function renderTimeSlots() {
   const slotsContainer = $("#time-slots");
   if (!state.date) {
-    slotsContainer.innerHTML = `<div class="slots-empty">${escapeHTML(t("Choose a date to see available times."))}</div>`;
+    slotsContainer.innerHTML = `<div class="slots-empty">${escapeHTML(t("Choose a date to see sample request times."))}</div>`;
     return;
   }
 
@@ -1050,11 +1054,9 @@ function updateSummary() {
 
 function resetPromoMessage() {
   const message = $("#promo-message");
-  message.textContent = state.promoCode
-    ? `${state.promoCode}${t(" is applied to this session.")}`
-    : t("MARO10 for 10% off · EARLY20 for eligible pitches.");
-  message.className = state.promoCode ? "success" : "";
-  $("#promo-code").value = state.promoCode || $("#promo-code").value;
+  message.textContent = t("No active promo codes. Offers are pending confirmation.");
+  message.className = "";
+  $("#promo-code").value = "";
 }
 
 function setActivity(activityKey, options = {}) {
@@ -1068,7 +1070,6 @@ function setActivity(activityKey, options = {}) {
     : ACTIVITIES[activityKey].durations[0].value;
   state.quantity = 1;
   state.start = null;
-  state.promoCode = null;
   $("#promo-code").value = "";
   renderActivityPicker();
   populateResources();
@@ -1207,7 +1208,18 @@ function showSuccess(booking) {
     <div><small>${escapeHTML(t("Your space"))}</small><strong>${escapeHTML(t(booking.resourceName))}</strong></div>
     <div><small>${escapeHTML(t("Players / stations"))}</small><strong>${booking.quantity}</strong></div>
   `;
-  $("#whatsapp-confirm").href = whatsappLink(booking);
+  const whatsappButton = $("#whatsapp-confirm");
+  if (WHATSAPP_NUMBER) {
+    whatsappButton.href = whatsappLink(booking);
+    whatsappButton.removeAttribute("aria-disabled");
+    whatsappButton.classList.remove("is-disabled");
+    whatsappButton.childNodes[0].nodeValue = `${t("Confirm on WhatsApp")} `;
+  } else {
+    whatsappButton.removeAttribute("href");
+    whatsappButton.setAttribute("aria-disabled", "true");
+    whatsappButton.classList.add("is-disabled");
+    whatsappButton.childNodes[0].nodeValue = `${t("WhatsApp number coming soon")} `;
+  }
   closeDialog(bookingDialog);
   successDialog.showModal();
   syncBodyLock();
@@ -1324,11 +1336,6 @@ $("#activity-picker").addEventListener("click", event => {
 $("#booking-date").addEventListener("change", event => {
   state.date = event.target.value;
   state.start = null;
-  if (state.promoCode === "EARLY20" && !isEarlyPromoEligible()) {
-    state.promoCode = null;
-    $("#promo-message").textContent = t("EARLY20 was removed because this date is not eligible.");
-    $("#promo-message").className = "error";
-  }
   renderTimeSlots();
   updateSummary();
 });
@@ -1361,25 +1368,17 @@ $("#time-slots").addEventListener("click", event => {
   state.start = Number(button.dataset.start);
   renderTimeSlots();
   updateSummary();
-  if (state.promoCode === "EARLY20" && !isEarlyPromoEligible()) {
-    state.promoCode = null;
-    $("#promo-message").textContent = t("EARLY20 was removed because this time is not eligible.");
-    $("#promo-message").className = "error";
-  }
 });
 
 $("#apply-promo").addEventListener("click", () => {
   const result = validatePromo($("#promo-code").value);
   const message = $("#promo-message");
   if (!result.valid) {
-    state.promoCode = null;
     message.textContent = result.message;
     message.className = "error";
   } else {
-    state.promoCode = result.code;
-    $("#promo-code").value = result.code;
-    message.textContent = result.message;
-    message.className = "success";
+    message.textContent = t("Promotional offers are being confirmed. No codes are active right now.");
+    message.className = "";
   }
   updateSummary();
 });
@@ -1395,7 +1394,7 @@ bookingForm.addEventListener("submit", event => {
   event.preventDefault();
   if (state.start === null) return;
   if (!isSlotAvailable(state.date, state.start)) {
-    showToast("That time has just become unavailable. Please choose another.");
+    showToast("That sample time is already requested on this device. Please choose another.");
     state.start = null;
     renderTimeSlots();
     updateSummary();

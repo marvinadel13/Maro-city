@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Maro City core color palette</title>
+  <desc id="description">Neon Lime Green, Deep Black, Dark Charcoal and Pure White with their hex values.</desc>
+  <rect width="1200" height="360" rx="28" fill="#F5F5ED"/>
+  <g font-family="Arial,sans-serif">
+    <rect x="36" y="36" width="270" height="190" rx="18" fill="#B7FF32"/>
+    <rect x="330" y="36" width="270" height="190" rx="18" fill="#101010"/>
+    <rect x="624" y="36" width="270" height="190" rx="18" fill="#1B1B1B"/>
+    <rect x="918" y="36" width="246" height="190" rx="18" fill="#FFFFFF" stroke="#DCE0D4" stroke-width="2"/>
+    <text x="54" y="270" fill="#101010" font-size="21" font-weight="700">NEON LIME GREEN</text>
+    <text x="54" y="307" fill="#73796E" font-size="19">#B7FF32</text>
+    <text x="348" y="270" fill="#101010" font-size="21" font-weight="700">DEEP BLACK</text>
+    <text x="348" y="307" fill="#73796E" font-size="19">#101010</text>
+    <text x="642" y="270" fill="#101010" font-size="21" font-weight="700">DARK CHARCOAL</text>
+    <text x="642" y="307" fill="#73796E" font-size="19">#1B1B1B</text>
+    <text x="936" y="270" fill="#101010" font-size="21" font-weight="700">PURE WHITE</text>
+    <text x="936" y="307" fill="#73796E" font-size="19">#FFFFFF</text>
+  </g>
+</svg>
