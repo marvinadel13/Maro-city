@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Book five-a-side football, padel, PS5 rooms and PC gaming at Maro City. Explore our gym, check prices, discover offers and reserve your next session.">
+  <title>Maro City — Play. Compete. Repeat.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4.5 3.3-1.7 5.2h-5.6l-1.7-5.2L12 7Zm0 0V3m4.5 7.3L21 8m-6.2 8.5 2.7 3.8m-7.7-3.8-2.7 3.8M7.5 10.3 3 8"/></symbol>
+    <symbol id="icon-racket" viewBox="0 0 24 24"><ellipse cx="10" cy="8" rx="6" ry="7"/><path d="m14 13 6 8M7 3v10M4 6h12M4 9h12"/></symbol>
+    <symbol id="icon-gamepad" viewBox="0 0 24 24"><path d="M8 6h8a5 5 0 0 1 4.8 3.7l1.4 5.1a3.4 3.4 0 0 1-5.7 3.1L14 16h-4l-2.5 1.9a3.4 3.4 0 0 1-5.7-3.1l1.4-5.1A5 5 0 0 1 8 6Z"/><path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 7h4v4H6zM15 8h3M15 12h3"/></symbol>
+    <symbol id="icon-dumbbell" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.65M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M3 9a3 3 0 0 0 0 6v4h18v-4a3 3 0 0 0 0-6V5H3v4Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <p><span class="status-dot"></span> Open daily <strong>10:00 — 02:00</strong></p>
+      <p class="announcement__center">Football · Padel · PS5 · PC gaming · Gym</p>
+      <a href="tel:+212600000000"><svg class="icon"><use href="#icon-phone"/></svg> +212 6 00 00 00 00</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="Maro City home">
+        <span class="brand__mark">M</span>
+        <span class="brand__name">MARO <strong>CITY</strong></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#activities">Experiences</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#offers">Offers</a>
+        <a href="#visit">Visit us</a>
+        <a href="#my-bookings" class="nav-bookings">My bookings <span id="booking-count">0</span></a>
+      </nav>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Arabic" lang="ar">العربية</button>
+      <button class="button button--lime header__cta" type="button" data-open-booking>
+        Book a session <svg class="icon"><use href="#icon-arrow-up-right"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon"><use href="#icon-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero__glow"></div>
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="eyebrow eyebrow--lime"><span></span> Your city. Your game.</div>
+          <h1>PLAY.<br>COMPETE.<br><em>REPEAT.</em></h1>
+          <p class="hero__intro">Five ways to bring your people together. One destination for football, padel, gaming and training.</p>
+          <div class="hero__actions">
+            <button class="button button--lime button--large" type="button" data-open-booking>
+              Book your session <svg class="icon"><use href="#icon-arrow-right"/></svg>
+            </button>
+            <a class="button button--ghost button--large" href="#activities">Explore the club <svg class="icon"><use href="#icon-arrow-up-right"/></svg></a>
+          </div>
+          <div class="hero__stats" aria-label="Club statistics">
+            <div><strong>04</strong><span>Football &amp;<br>padel courts</span></div>
+            <div><strong>50</strong><span>PS5 &amp;<br>gaming stations</span></div>
+            <div><strong>07</strong><span>Days a week<br>of pure play</span></div>
+          </div>
+        </div>
+        <div class="hero__visual reveal">
+          <div class="hero__image-wrap">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1100&q=85" alt="Football player striking a ball on the pitch">
+            <div class="hero__image-shade"></div>
+            <div class="hero__vertical-text">MARO CITY · EST. FOR THE LOVE OF THE GAME</div>
+            <div class="hero__availability">
+              <span class="availability__icon"><svg class="icon"><use href="#icon-calendar"/></svg></span>
+              <div><small>Today at Maro City</small><strong>All experiences open</strong><span>10:00 — late night</span></div>
+            </div>
+          </div>
+          <div class="hero__sticker" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="sticker-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#sticker-circle">GOOD GAMES · GREAT PEOPLE · </textPath></text></svg>
+            <span>M</span>
+          </div>
+          <div class="hero__mini-card"><span>01 city.</span><strong>Every kind<br>of game.</strong></div>
+        </div>
+      </div>
+      <div class="hero__scroll"><span>Scroll to explore</span><i></i></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Five-a-side</span><b>✦</b><span>Padel club</span><b>✦</b><span>PS5 rooms</span><b>✦</b><span>PC cyber</span><b>✦</b><span>Gym</span><b>✦</b><span>Good energy only</span><b>✦</b>
+        <span>Five-a-side</span><b>✦</b><span>Padel club</span><b>✦</b><span>PS5 rooms</span><b>✦</b><span>PC cyber</span><b>✦</b><span>Gym</span><b>✦</b><span>Good energy only</span><b>✦</b>
+      </div>
+    </div>
+
+    <section class="section experiences" id="activities">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span></span> The Maro City line-up</div><h2>Pick your <em>playground.</em></h2></div>
+          <p>From match point to full-time, strength training to casual games—there’s always a reason to come back.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card experience-card--football reveal">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80" alt="Five-a-side football pitch" loading="lazy">
+            <div class="experience-card__shade"></div>
+            <div class="experience-card__top"><span class="tag">02 pitches</span><span class="experience-card__number">01</span></div>
+            <div class="experience-card__content">
+              <div class="experience-card__icon"><svg class="icon"><use href="#icon-ball"/></svg></div>
+              <h3>Five-a-side</h3><p>Fast games, big energy. Bring your squad and own the pitch.</p>
+              <div class="experience-card__bottom"><span>From <strong>250 MAD</strong> / hour</span><button type="button" data-book-activity="football" aria-label="Book five-a-side football"><svg class="icon"><use href="#icon-arrow-up-right"/></svg></button></div>
+            </div>
+          </article>
+          <article class="experience-card experience-card--padel reveal">
+            <img src="https://images.unsplash.com/photo-1770230901556-4e1c0bacfb09?auto=format&fit=crop&w=900&h=900&q=80" alt="Two men playing padel on a blue court" loading="lazy">
+            <div class="experience-card__shade"></div>
+            <div class="experience-card__top"><span class="tag">02 courts</span><span class="experience-card__number">02</span></div>
+            <div class="experience-card__content">
+              <div class="experience-card__icon"><svg class="icon"><use href="#icon-racket"/></svg></div>
+              <h3>Padel club</h3><p>Quick rallies, easy laughs and your new favorite weekly ritual.</p>
+              <div class="experience-card__bottom"><span>From <strong>180 MAD</strong> / 90 min</span><button type="button" data-book-activity="padel" aria-label="Book a padel court"><svg class="icon"><use href="#icon-arrow-up-right"/></svg></button></div>
+            </div>
+          </article>
+          <article class="experience-card experience-card--ps5 reveal">
+            <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=80" alt="PlayStation controller and gaming setup" loading="lazy">
+            <div class="experience-card__shade"></div>
+            <div class="experience-card__top"><span class="tag">20 PS5 consoles</span><span class="experience-card__number">03</span></div>
+            <div class="experience-card__content">
+              <div class="experience-card__icon"><svg class="icon"><use href="#icon-gamepad"/></svg></div>
+              <h3>PS5 experience</h3><p>Squad up in the lounge, a private VIP room or the Royal room.</p>
+              <div class="experience-card__bottom"><span>From <strong>35 MAD</strong> / hour</span><button type="button" data-book-activity="ps5" aria-label="Book a PS5 session"><svg class="icon"><use href="#icon-arrow-up-right"/></svg></button></div>
+            </div>
+          </article>
+          <article class="experience-card experience-card--pc reveal">
+            <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=80" alt="High performance gaming PC setup" loading="lazy">
+            <div class="experience-card__shade"></div>
+            <div class="experience-card__top"><span class="tag">30 gaming PCs</span><span class="experience-card__number">04</span></div>
+            <div class="experience-card__content">
+              <div class="experience-card__icon"><svg class="icon"><use href="#icon-monitor"/></svg></div>
+              <h3>PC cyber</h3><p>Powerful setups, smooth gameplay and your whole squad online.</p>
+              <div class="experience-card__bottom"><span>From <strong>25 MAD</strong> / hour</span><button type="button" data-book-activity="pc" aria-label="Book a gaming PC"><svg class="icon"><use href="#icon-arrow-up-right"/></svg></button></div>
+            </div>
+          </article>
+          <article class="experience-card experience-card--gym reveal">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Gym training equipment" loading="lazy">
+            <div class="experience-card__shade"></div>
+            <div class="experience-card__top"><span class="tag">Pricing soon</span><span class="experience-card__number">05</span></div>
+            <div class="experience-card__content">
+              <div class="experience-card__icon"><svg class="icon"><use href="#icon-dumbbell"/></svg></div>
+              <h3>Gym</h3><p>Train your way with gym equipment and free weights.</p>
+              <div class="experience-card__bottom"><span>Gym prices <strong>coming soon</strong></span><a href="#pricing" data-select-pricing="gym" aria-label="See gym details"><svg class="icon"><use href="#icon-arrow-up-right"/></svg></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="club-story">
+      <div class="container club-story__grid">
+        <div class="club-story__images reveal">
+          <img class="club-story__image-main" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" alt="Friends enjoying a gaming arena" loading="lazy">
+          <div class="club-story__image-small"><img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=600&q=80" alt="Football players together" loading="lazy"></div>
+          <div class="club-story__badge"><strong>50+</strong><span>ways to<br>play your way</span></div>
+        </div>
+        <div class="club-story__content reveal">
+          <div class="eyebrow"><span></span> More than a booking</div>
+          <h2>Come for the game.<br><em>Stay for the vibe.</em></h2>
+          <p>Maro City brings your favorite ways to play under one roof. Train, compete, celebrate or simply hang out—this is your home turf.</p>
+          <ul class="feature-list">
+            <li><span><svg class="icon"><use href="#icon-check"/></svg></span><div><strong>Something for every squad</strong><p>Two pitches, two padel courts, 50 gaming stations and a gym.</p></div></li>
+            <li><span><svg class="icon"><use href="#icon-check"/></svg></span><div><strong>Your space, your style</strong><p>Standard gaming, private VIP rooms and the exclusive Royal room.</p></div></li>
+            <li><span><svg class="icon"><use href="#icon-check"/></svg></span><div><strong>Easy from start to play</strong><p>Choose your experience, reserve a time and pay at the venue.</p></div></li>
+          </ul>
+          <button class="text-link" type="button" data-open-booking>Find your next session <svg class="icon"><use href="#icon-arrow-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-heading section-heading--dark reveal">
+          <div><div class="eyebrow eyebrow--lime"><span></span> Simple, clear pricing</div><h2>Know the score<br><em>before you play.</em></h2></div>
+          <p>See clear session rates across our games, with gym membership details coming soon.</p>
+        </div>
+        <div class="pricing-tabs reveal" role="tablist" aria-label="Pricing categories">
+          <button class="pricing-tab active" type="button" role="tab" aria-selected="true" data-pricing="football"><svg class="icon"><use href="#icon-ball"/></svg> Football</button>
+          <button class="pricing-tab" type="button" role="tab" aria-selected="false" data-pricing="padel"><svg class="icon"><use href="#icon-racket"/></svg> Padel</button>
+          <button class="pricing-tab" type="button" role="tab" aria-selected="false" data-pricing="ps5"><svg class="icon"><use href="#icon-gamepad"/></svg> PS5</button>
+          <button class="pricing-tab" type="button" role="tab" aria-selected="false" data-pricing="pc"><svg class="icon"><use href="#icon-monitor"/></svg> PC cyber</button>
+          <button class="pricing-tab" type="button" role="tab" aria-selected="false" data-pricing="gym"><svg class="icon"><use href="#icon-dumbbell"/></svg> Gym</button>
+        </div>
+        <div id="pricing-content" class="pricing-content reveal" aria-live="polite"></div>
+        <p class="pricing-note"><svg class="icon"><use href="#icon-ticket"/></svg> Prices are in Moroccan dirhams. Off-peak rates apply before 17:00. Gym membership prices coming soon. Pay at the venue.</p>
+      </div>
+    </section>
+
+    <section class="section offers" id="offers">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span></span> More play, less pay</div><h2>Offers worth<br><em>showing up for.</em></h2></div>
+          <a class="button button--outline" href="#my-bookings">View my bookings <svg class="icon"><use href="#icon-arrow-up-right"/></svg></a>
+        </div>
+        <div class="offers-grid">
+          <article class="offer-card offer-card--lime reveal">
+            <div class="offer-card__head"><span class="offer-card__icon"><svg class="icon"><use href="#icon-users"/></svg></span><span class="offer-card__label">New players</span></div>
+            <p class="offer-card__value">10<span>% OFF</span></p><h3>Your first session</h3><p>Take 10% off any experience when you make your first Maro City booking.</p>
+            <div class="offer-card__footer"><button class="promo-code" type="button" data-copy-code="MARO10">MARO10 <svg class="icon"><use href="#icon-copy"/></svg></button><small>Tap to copy code</small></div>
+          </article>
+          <article class="offer-card offer-card--purple reveal">
+            <div class="offer-card__head"><span class="offer-card__icon"><svg class="icon"><use href="#icon-clock"/></svg></span><span class="offer-card__label">Early squad</span></div>
+            <p class="offer-card__value">20<span>% OFF</span></p>
+            <h3>Daytime pitch deal</h3><p>Save 20% on football and padel, Sunday to Thursday before 18:00.</p>
+            <div class="offer-card__footer"><button class="promo-code" type="button" data-copy-code="EARLY20">EARLY20 <svg class="icon"><use href="#icon-copy"/></svg></button><small>Tap to copy code</small></div>
+          </article>
+          <article class="offer-card offer-card--dark reveal">
+            <div class="offer-card__head"><span class="offer-card__icon"><svg class="icon"><use href="#icon-monitor"/></svg></span><span class="offer-card__label">Night owls</span></div>
+            <p class="offer-card__value">100 <span>MAD</span></p>
+            <h3>Five-hour PC session</h3><p>Five full hours of PC gaming for only 100 MAD per player. Squad up and stay late.</p>
+            <div class="offer-card__footer"><button class="offer-book" type="button" data-book-activity="pc" data-duration="5">Book the night deal <svg class="icon"><use href="#icon-arrow-up-right"/></svg></button><small>Automatically applied</small></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="container">
+        <div class="steps__heading reveal"><div class="eyebrow"><span></span> Your next game, sorted</div><h2>From here to <em>game on.</em></h2></div>
+        <div class="steps-grid">
+          <article class="step reveal"><span class="step__number">01</span><div class="step__icon"><svg class="icon"><use href="#icon-ball"/></svg></div><h3>Choose your game</h3><p>Football, padel, PS5 or PC. Pick the experience that fits your squad.</p></article>
+          <article class="step reveal"><span class="step__number">02</span><div class="step__icon"><svg class="icon"><use href="#icon-calendar"/></svg></div><h3>Find your time</h3><p>Select a date, duration and available slot. Your price updates instantly.</p></article>
+          <div class="step reveal"><span class="step__number">03</span><div class="step__icon"><svg class="icon"><use href="#icon-check"/></svg></div><h3>Show up &amp; play</h3><p>Send your request on WhatsApp, get confirmation and pay at the venue.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bookings-section" id="my-bookings">
+      <div class="container bookings-grid">
+        <div class="bookings-intro reveal">
+          <div class="eyebrow eyebrow--lime"><span></span> Your game plan</div>
+          <h2>My <em>bookings.</em></h2>
+          <p>Enter the phone number used for your booking to see your upcoming sessions, saved on this device.</p>
+          <div class="bookings-intro__note"><svg class="icon"><use href="#icon-phone"/></svg><span>No account needed.<br><strong>Your phone number is your key.</strong></span></div>
+        </div>
+        <div class="bookings-panel reveal">
+          <form class="booking-lookup" id="booking-lookup">
+            <label for="lookup-phone">Phone number</label>
+            <div><input id="lookup-phone" name="phone" type="tel" placeholder="e.g. +212 6 12 34 56 78" autocomplete="tel" required><button class="button button--dark" type="submit">Find bookings <svg class="icon"><use href="#icon-arrow-right"/></svg></button></div>
+          </form>
+          <div id="bookings-list" class="bookings-list" aria-live="polite">
+            <div class="bookings-empty"><span><svg class="icon"><use href="#icon-calendar"/></svg></span><h3>Ready when you are</h3><p>Your upcoming Maro City sessions will appear here.</p><button class="text-link" type="button" data-open-booking>Book your first session <svg class="icon"><use href="#icon-arrow-right"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <div class="container visit__grid">
+        <div class="visit__content reveal">
+          <div class="eyebrow"><span></span> Find your way to fun</div>
+          <h2>Your next game is<br><em>closer than you think.</em></h2>
+          <p>Come for a quick match, a late-night session or a full day with your favorite people.</p>
+          <div class="visit__details">
+            <div><span><svg class="icon"><use href="#icon-pin"/></svg></span><p><small>Find us</small><strong>Maro City · Your City, Egypt</strong></p></div>
+            <div><span><svg class="icon"><use href="#icon-clock"/></svg></span><p><small>Opening hours</small><strong>Every day · 10:00 — 02:00</strong></p></div>
+            <div><span><svg class="icon"><use href="#icon-phone"/></svg></span><p><small>Call the club</small><a href="tel:+212600000000">+212 6 00 00 00 00</a></p></div>
+          </div>
+          <a class="button button--dark button--large" href="https://www.google.com/maps/search/?api=1&query=Maro+City" target="_blank" rel="noopener">Get directions <svg class="icon"><use href="#icon-arrow-up-right"/></svg></a>
+        </div>
+        <div class="visit__map reveal" aria-label="Stylized map showing Maro City location">
+          <div class="map-grid"></div>
+          <span class="road road--one"></span><span class="road road--two"></span><span class="road road--three"></span>
+          <span class="map-label map-label--one">City center</span><span class="map-label map-label--two">Your neighborhood</span>
+          <div class="map-pin"><span>M</span><div><strong>MARO CITY</strong><small>See you on the pitch</small></div></div>
+          <div class="map-hours"><span class="status-dot"></span> Open today <strong>10:00 — 02:00</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-cta__inner reveal">
+        <div><span class="eyebrow eyebrow--dark"><span></span> The only thing missing is you</span><h2>READY TO<br><em>MAKE IT COUNT?</em></h2></div>
+        <div class="final-cta__action"><p>Your squad is waiting. Your court is calling. Your next high score is right around the corner.</p><button class="button button--dark button--large" type="button" data-open-booking>Book your session <svg class="icon"><use href="#icon-arrow-up-right"/></svg></button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand"><a class="brand" href="#home"><span class="brand__mark">M</span><span class="brand__name">MARO <strong>CITY</strong></span></a><p>One city. Every kind of game.<br>Made for players, by players.</p></div>
+        <div class="footer__links"><div><strong>Explore</strong><a href="#activities">Experiences</a><a href="#pricing">Pricing</a><a href="#offers">Offers</a></div><div><strong>Your club</strong><a href="#my-bookings">My bookings</a><a href="#visit">Visit us</a><button type="button" data-open-booking>Book a session</button></div><div><strong>Follow the action</strong><a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-instagram"/></svg> Instagram</a><a href="tel:+212600000000"><svg class="icon"><use href="#icon-phone"/></svg> Call us</a></div></div>
+      </div>
+      <div class="footer__bottom"><span>© <span id="current-year"></span> Maro City. All rights reserved.</span><span>Play hard. Be kind. Repeat.</span></div>
+    </div>
+  </footer>
+
+  <dialog class="booking-dialog" id="booking-dialog">
+    <div class="dialog-header">
+      <div><span class="eyebrow eyebrow--lime"><span></span> Reserve your spot</span><h2>Book your <em id="dialog-activity-title">session.</em></h2></div>
+      <button class="dialog-close" type="button" data-close-dialog="booking-dialog" aria-label="Close booking"><svg class="icon"><use href="#icon-x"/></svg></button>
+    </div>
+    <form id="booking-form">
+      <div class="booking-form-grid">
+        <div class="booking-form-main">
+          <fieldset class="form-section">
+            <legend><span>01</span> Choose your experience</legend>
+            <div class="activity-picker" id="activity-picker"></div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend><span>02</span> Set up your session</legend>
+            <div class="form-row form-row--two">
+              <div class="field"><label for="booking-date">Date</label><input type="date" id="booking-date" required></div>
+              <div class="field"><label for="booking-resource" id="resource-label">Pitch</label><select id="booking-resource" required></select></div>
+            </div>
+            <div class="form-row form-row--two">
+              <div class="field"><label for="booking-duration">Duration</label><select id="booking-duration" required></select></div>
+              <div class="field" id="quantity-field"><label for="booking-quantity" id="quantity-label">Players / stations</label><select id="booking-quantity"></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend><span>03</span> Pick an available time</legend>
+            <div class="slots-header"><span><i class="slot-key slot-key--available"></i> Available</span><span><i class="slot-key slot-key--booked"></i> Unavailable</span><span>Open until 02:00</span></div>
+            <div class="time-slots" id="time-slots" aria-live="polite"></div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend><span>04</span> Your details</legend>
+            <div class="form-row form-row--two">
+              <div class="field"><label for="customer-name">Full name</label><input type="text" id="customer-name" placeholder="Your name" autocomplete="name" minlength="2" required></div>
+              <div class="field"><label for="customer-phone">Phone number</label><input type="tel" id="customer-phone" placeholder="+212 6 ..." autocomplete="tel" minlength="8" required></div>
+            </div>
+            <div class="field"><label for="booking-notes">Anything we should know? <span>Optional</span></label><textarea id="booking-notes" rows="2" placeholder="Team name, occasion, special request..."></textarea></div>
+          </fieldset>
+        </div>
+        <aside class="booking-summary">
+          <div class="booking-summary__sticky">
+            <span class="summary-label">Your session</span><h3 id="summary-title">Five-a-side football</h3>
+            <div class="summary-detail"><svg class="icon"><use href="#icon-calendar"/></svg><span id="summary-date">Choose a date</span></div>
+            <div class="summary-detail"><svg class="icon"><use href="#icon-clock"/></svg><span id="summary-time">Choose a time</span></div>
+            <div class="summary-detail"><svg class="icon"><use href="#icon-pin"/></svg><span id="summary-resource">Pitch 1</span></div>
+            <div class="summary-line"></div>
+            <div class="promo-entry"><label for="promo-code">Promo code</label><div><input id="promo-code" type="text" placeholder="Enter code" autocomplete="off"><button type="button" id="apply-promo">Apply</button></div><small id="promo-message" aria-live="polite"></small></div>
+            <div class="summary-line"></div>
+            <div class="price-row"><span>Subtotal</span><strong id="summary-subtotal">—</strong></div>
+            <div class="price-row price-row--discount" id="discount-row" hidden><span>Discount</span><strong id="summary-discount">—</strong></div>
+            <div class="price-row price-row--total"><span>Total</span><strong id="summary-total">—</strong></div>
+            <p class="payment-note"><svg class="icon"><use href="#icon-check"/></svg> No online payment. Pay at the venue.</p>
+            <button class="button button--lime button--full" type="submit" id="confirm-booking" disabled>Select a time to continue <svg class="icon"><use href="#icon-arrow-right"/></svg></button>
+            <p class="summary-disclaimer">Your request is saved on this device. Final confirmation happens on WhatsApp.</p>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="success-dialog" id="success-dialog">
+    <button class="dialog-close" type="button" data-close-dialog="success-dialog" aria-label="Close confirmation"><svg class="icon"><use href="#icon-x"/></svg></button>
+    <div class="success-icon"><svg class="icon"><use href="#icon-check"/></svg></div>
+    <span class="eyebrow"><span></span> Request saved</span>
+    <h2>You’re nearly<br><em>game on.</em></h2>
+    <p>Send your request to Maro City on WhatsApp for final confirmation. Your booking reference is:</p>
+    <button class="booking-reference" id="success-reference" type="button" title="Copy booking reference">MC-00000 <svg class="icon"><use href="#icon-copy"/></svg></button>
+    <div class="success-summary" id="success-summary"></div>
+    <div class="success-actions"><a class="button button--lime button--full" id="whatsapp-confirm" href="#" target="_blank" rel="noopener">Confirm on WhatsApp <svg class="icon"><use href="#icon-arrow-up-right"/></svg></a><button class="button button--dark-outline button--full" id="success-calendar" type="button"><svg class="icon"><use href="#icon-download"/></svg> Add to calendar</button></div>
+    <button class="success-bookings-link" id="success-view-bookings" type="button">View in My bookings <svg class="icon"><use href="#icon-arrow-right"/></svg></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon"><use href="#icon-check"/></svg><span></span></div>
+</body>
+</html>
