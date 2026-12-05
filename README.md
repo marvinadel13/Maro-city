@@ -3,6 +3,7 @@
   <h1>MARO CITY</h1>
   <p><strong>Play. Compete. Repeat.</strong></p>
   <p>A sports, gaming and training destination concept for Cairo, Egypt.</p>
+  <p><a href="https://maro-city.vercel.app">Visit the live website</a></p>
   <p>
     <img alt="Static website" src="https://img.shields.io/badge/site-static-101010?style=flat-square">
     <img alt="HTML" src="https://img.shields.io/badge/HTML-semantic-B7FF32?style=flat-square&labelColor=101010">
